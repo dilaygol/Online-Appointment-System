@@ -1,0 +1,9 @@
+<div class="app-container" [class.full-width]="isLoginPage">
+
+  <app-navbar *ngIf="!isLoginPage"></app-navbar>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+  
+</div>

@@ -1,0 +1,296 @@
+/* GÖRSELE UYGUN YENİ STİLLER */
+
+/* Genel Başlıklar */
+h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+p.text-muted {
+  color: #6c757d;
+  margin-bottom: 2rem;
+}
+
+h4, h5 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+hr.my-4 {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  border: 0;
+  border-top: 1px solid #e9ecef; /* Daha açık renk çizgi */
+}
+
+/* Onay Bekleyenler (Her biri ayrı kart) */
+.appointment-item {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.appointment-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.appointment-info strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.appointment-actions {
+  display: flex;
+  gap: 0.5rem; /* Butonlar arası boşluk */
+}
+
+/* Onay/Reddet Butonları */
+.action-button {
+  border: none;
+  border-radius: 5px; /* İSTEK ÜZERİNE DEĞİŞTİRİLMEDİ */
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.2s;
+  color: white;
+}
+
+.action-button:hover {
+  transform: translateY(-1px);
+}
+
+.button--approve { background-color: #28a745; }
+.button--approve:hover { background-color: #218838; }
+
+.button--reject { background-color: #dc3545; }
+.button--reject:hover { background-color: #c82333; }
+
+
+/* my-appointments.css ile TUTARLI TABLO VE DİĞER STİLLER */
+.appointments-container {
+  background-color: #ffffff;
+  border-radius: 8px; /* Daha belirgin yuvarlak köşeler */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07); /* Yumuşak ve modern gölge */
+  padding: 1rem;
+  overflow-x: auto;
+}
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600; /* Daha okunaklı */
+  padding: 0.4em 1em;
+  border-radius: 999px; /* Görseldeki gibi hap şekli */
+  display: inline-block;
+  color: white;
+  /* Renkler korundu */
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+/* Tablo Başlığı (th) */
+.appointments-table thead th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 600; /* Daha belirgin başlıklar */
+  color: #3d28b3; /* Renk korundu */
+  border-bottom: 1px solid #e9ecef; /* Sadece alt çizgi */
+  font-size: 0.9rem;
+  text-transform: uppercase; /* Başlıkları büyük harf yapar */
+  letter-spacing: 0.5px;
+}
+
+/* Tablo Hücreleri (td) */
+.appointments-table tbody td {
+  padding: 1rem 1.5rem;
+  color: #333;
+  border-bottom: 1px solid #e9ecef; /* Satırları ayıran ince çizgi */
+  vertical-align: middle;
+}
+
+/* Tablodaki son satırın altındaki çizgiyi kaldır */
+.appointments-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Şeritli görünümü kaldırıp daha temiz bir hover efekti kullan */
+.appointments-table tbody tr {
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.appointments-table tbody tr:hover {
+  background-color: #f8f9fa; /* Çok hafif bir hover rengi */
+}
+.info-message {
+  padding: 2rem;
+  text-align: center;
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.appointments-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.appointments-table thead th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: #3d28b3;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.appointments-table tbody td {
+  padding: 1rem 1.5rem;
+  color: #333;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.appointments-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.appointments-table tbody tr {
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.appointments-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  display: inline-block;
+  color: white;
+}
+
+.status-badge--pending { background-color: #f8ff9a; color: #e29b00; }
+.status-badge--approved { background-color: #94ffad; color: #00b62a; }
+.status-badge--rejected { background-color: #ff818e; color: #c70014;}
+.status-badge--completed { background-color: #8be8ff; color: #00829d;}
+.status-badge--cancelled { background-color: #a9abad; color: #292929; }
+.status-badge--default { background-color: #f8f9fa; color: #212529; }
+
+.info-message {
+  padding: 2rem;
+  text-align: center;
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Mevcut stillerin sonuna ekleyin */
+
+/* Filtreleme Kapsayıcısı */
+.filter-container {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-container label {
+  font-weight: 500;
+  color: #333;
+  font-size: 1rem;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #3d28b3;
+}
+
+/* Sayfalama Kapsayıcısı */
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.pagination-button {
+  border: 1px solid #dcdcdc;
+  background-color: #ffffff;
+  color: #3d28b3;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  font-weight: 600;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #f8f8fa;
+}
+
+.pagination-button:disabled {
+  color: #adb5bd;
+  cursor: not-allowed;
+  background-color: #f8f9fa;
+}
+
+.pagination-info {
+  margin: 0 1rem;
+  font-size: 0.9rem;
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Filtre sonucu olmadığında gösterilecek mesaj için ek stil */
+.info-message--no-filter-result {
+  background-color: transparent;
+  padding: 2rem 1rem;
+  color: #6c757d;
+}
+
+/* Bu class zaten vardı ama filter-container sonrası daha anlamlı */
+.appointments-container {
+    margin-top: 1rem;
+}

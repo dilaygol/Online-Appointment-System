@@ -1,0 +1,80 @@
+.sidebar-container {
+  width: 160px;
+  height: 100vh; 
+  background-color: #f4f4f4;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+}
+
+.logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #333;
+  border: 2px solid #ddd;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-button {
+  display: block;
+  width: 80%;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-button:hover {
+  background-color: #bfb8e6;
+  color: #3d28b3;
+}
+
+.nav-button.active {
+  background-color: #3d28b3;
+  color: white;
+  font-weight: bold;
+}
+
+.logout-wrapper {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.logout {
+  width: 80%;
+  border: 1px solid #dc3545;
+  background: none;
+  color: #dc3545;
+}
+
+.logout:hover {
+  background-color: #dc3545;
+  color: white;
+}
+.size-6{
+  width: 20px;
+}
+

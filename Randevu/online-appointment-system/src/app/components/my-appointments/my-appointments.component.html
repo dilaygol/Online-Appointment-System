@@ -1,0 +1,65 @@
+<h4>Randevularım</h4>
+
+<div *ngIf="allAppointments.length > 0; else noAppointments">
+
+  <div class="filter-container">
+    <label for="statusFilter">Duruma Göre Filtrele:</label>
+    <select #statusFilter id="statusFilter" class="filter-select" (change)="onFilterChange(statusFilter.value)">
+      <option *ngFor="let option of filterOptions" [value]="option.value">{{ option.text }}</option>
+    </select>
+  </div>
+
+  <div class="appointments-container">
+    <table class="appointments-table">
+      <thead>
+        <tr>
+          <th>Sağlayıcı</th>
+          <th>Uzmanlık</th>
+          <th>Tarih</th>
+          <th>Saat</th>
+          <th>Durum</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="paginatedAppointments.length > 0">
+        <tr *ngFor="let app of paginatedAppointments">
+          <td>{{ getProviderName(app.providerId) }}</td>
+          <td>{{ getProviderSpecialty(app.providerId) }}</td>
+          <td>{{ formatDate(app.date) }}</td>
+          <td>{{ app.time }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(app.status)">
+              {{ getStatusText(app.status) }}
+            </span>
+          </td>
+          <td>
+            <button *ngIf="app.status === 'approved' || app.status === 'pending'"
+                    (click)="cancelAppointment(app.id)"
+                    class="action-button button--cancel">
+              İptal Et
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="paginatedAppointments.length === 0" class="info-message info-message--no-filter-result">
+      Bu filtreyle eşleşen randevu bulunamadı.
+    </div>
+  </div>
+
+  <div *ngIf="totalPages > 1" class="pagination-container">
+    <button class="pagination-button" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+      &laquo; Önceki
+    </button>
+    <span class="pagination-info">Sayfa {{ currentPage }} / {{ totalPages }}</span>
+    <button class="pagination-button" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+      Sonraki &raquo;
+    </button>
+  </div>
+
+</div>
+
+<ng-template #noAppointments>
+  <div class="info-message">Henüz alınmış bir randevunuz bulunmuyor.</div>
+</ng-template>

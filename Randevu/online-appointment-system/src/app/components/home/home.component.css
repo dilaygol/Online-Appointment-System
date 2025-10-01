@@ -1,0 +1,375 @@
+/* Welcome Section */
+.welcome-section {
+  margin-bottom: 2rem;
+}
+
+.welcome-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #111111;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap; 
+}
+
+.username {
+  color: #3d28b3;
+  margin: 0 5px;
+}
+
+.subtitle {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #111111;
+  margin-left: 20px;
+
+}
+
+/* Category Section */
+.category-section {
+  margin-bottom: 2rem;
+  background-color:#f4f4f4;
+  padding: 15px 20px;
+  border-radius: 5px;
+}
+
+.category-title {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.category-btn {
+  background-color: #bfb8e6;
+  color: #332199;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.category-btn:hover {
+  background-color: #3d28b3;
+  color: white;
+}
+
+.category-btn.active {
+  background-color: #3d28b3;
+  color: white;
+  font-weight: 500;
+}
+
+/* Provider Card - Tüm çizgileri kaldır */
+.provider-card * {
+  border: none !important;
+  border-bottom: none !important;
+  border-top: none !important;
+}
+
+.provider-card .card-header::after,
+.provider-card .card-header::before {
+  display: none !important;
+}
+
+/* Provider Grid */
+.provider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.provider-card {
+  background-color: #f4f4f4;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  outline: none;
+  margin-top: 0;
+}
+
+.provider-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0;
+  border: none !important;
+  border-bottom: none !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  outline: none;
+  background-color: transparent;
+}
+
+.provider-photo {
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
+  min-height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid #f0f0f0;
+  flex-shrink: 0;
+  margin-right: 1rem;
+  display: block;
+  background-color: #f4f4f4;
+}
+
+/* Profil ikonu stilleri */
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  color: #6c757d;
+  font-size: 2rem;
+  border: 2px solid #999999;
+  transition: all 0.3s ease;
+}
+
+.profile-icon:hover {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.provider-image-container {
+  position: relative;
+  display: inline-block;
+  background-color: transparent;
+}
+
+.online-indicator {
+  display: none;
+}
+
+.provider-info {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+.provider-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  background-color: transparent;
+}
+
+.provider-specialty {
+  color: #888;
+  margin: 0;
+  font-size: 0.9rem;
+  background-color: transparent;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0;
+  background-color: transparent;
+}
+
+.appointment-btn {
+  background-color: #3d28b3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.appointment-btn:hover {
+  background-color: #3d28b3;
+  color: white;
+  text-decoration: none;
+}
+
+/* Alert */
+.alert {
+  padding: 1rem;
+  margin-top: 2rem;
+  border-radius: 8px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .provider-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .welcome-text {
+    font-size: 1.5rem;
+  }
+  
+  .category-filters {
+    gap: 0.3rem;
+  }
+  
+  .category-btn {
+    font-size: 0.8rem;
+    padding: 6px 8px;
+  }
+}
+
+/* Yaklaşan randevu hatırlatması - Optimize edilmiş yükseklik */
+.reminder-section {
+  background-color: #f4f4f4;
+  padding: 15px 20px;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
+
+.reminder-section h5 {
+  font-weight: 500;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.carousel-wrapper {
+  position: relative;
+  height: auto;
+}
+
+.upcoming-appointments-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  height: auto;
+}
+
+.upcoming-appointments-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.reminder-card-wrapper {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  padding: 0 0.5rem;
+  height: auto;
+}
+
+.reminder-card {
+  width: 100%;
+  border-left: 5px solid #3a25b3;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-top: 0;
+  height: auto;
+  min-height: auto;
+  padding: 12px 16px;
+  background-color: #bfb8e6;
+  border: 1px solid #afa6e5;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.reminder-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  line-height: 1.3;
+}
+
+.reminder-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.reminder-content div:last-child {
+  font-size: 0.9rem;
+  color:#3d28b3;
+}
+
+/* Ok Butonları */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.scroll-btn:hover {
+  background-color: rgba(255, 255, 255, 1);
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.scroll-btn.left {
+  left: -15px; 
+}
+
+.scroll-btn.right {
+  right: -15px;
+}
+
+.dots-container {
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #ccc;
+  margin: 0 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.dot.active {
+  background-color: #414141;
+  transform: scale(1.3);
+}

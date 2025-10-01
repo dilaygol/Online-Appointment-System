@@ -1,0 +1,25 @@
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <div class="card">
+      <div class="card-header">
+        <h3>Giriş Yap</h3>
+      </div>
+      <div class="card-body">
+        <form (ngSubmit)="onSubmit()">
+          <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+          <div class="mb-3">
+            <label for="username" class="form-label">Kullanıcı Adı</label>
+            <input type="text" id="username" class="form-control" [(ngModel)]="username" name="username" required>
+            <small class="form-text"></small>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Şifre</label>
+            <input type="password" id="password" class="form-control" [(ngModel)]="password" name="password" required>
+             <small class="form-text">Tüm şifreler: 123</small>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

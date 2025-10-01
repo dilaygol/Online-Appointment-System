@@ -1,0 +1,79 @@
+<div class="container-fluid">
+  <h3 class="mb-3">Sağlayıcı Paneli</h3>
+  <p class="text-muted">Size gelen randevu taleplerini buradan yönetebilirsiniz.</p>
+
+  <div *ngIf="pendingAppointments.length > 0; else noPending" class="pending-appointments-container">
+    <h5 class="container-title">Onay Bekleyen Randevular</h5>
+    <ul class="pending-appointments-list">
+      <li *ngFor="let app of pendingAppointments" class="appointment-item">
+        <span class="appointment-info">
+          <strong>{{ getCustomerName(app.customerId) }}</strong> - {{ app.date | date:'d MMMM y' }} {{ app.time }}
+        </span>
+        <div class="appointment-actions">
+          <button class="action-button button--approve" (click)="updateStatus(app.id, 'approved')">Onayla</button>
+          <button class="action-button button--reject" (click)="updateStatus(app.id, 'rejected')">Reddet</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <ng-template #noPending>
+    <div class="info-message">Onay bekleyen yeni bir randevu bulunmuyor.</div>
+  </ng-template>
+
+  <hr class="my-4">
+
+  <h4>Geçmiş ve Mevcut Tüm Randevular</h4>
+  
+  <div *ngIf="masterAppointmentList.length > 0; else noAppointments">
+    
+    <div class="filter-container">
+        <label for="statusFilter">Duruma Göre Filtrele:</label>
+        <select #tableFilter id="statusFilter" class="filter-select" (change)="onFilterChange(tableFilter.value)">
+            <option *ngFor="let option of filterOptions" [value]="option.value">{{ option.text }}</option>
+        </select>
+    </div>
+
+    <div class="appointments-container">
+      <table class="appointments-table">
+        <thead>
+          <tr>
+            <th>Müşteri</th>
+            <th>Tarih</th>
+            <th>Saat</th>
+            <th>Durum</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="paginatedAppointments.length > 0">
+          <tr *ngFor="let app of paginatedAppointments">
+            <td>{{ getCustomerName(app.customerId) }}</td>
+            <td>{{ app.date | date:'d MMMM y' }}</td>
+            <td>{{ app.time }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(app.status)">
+                {{ translateStatus(app.status) }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div *ngIf="paginatedAppointments.length === 0" class="info-message info-message--no-filter-result">
+          Bu filtreyle eşleşen randevu bulunamadı.
+      </div>
+    </div>
+
+    <div *ngIf="totalPages > 1" class="pagination-container">
+        <button class="pagination-button" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+            &laquo; Önceki
+        </button>
+        <span class="pagination-info">Sayfa {{ currentPage }} / {{ totalPages }}</span>
+        <button class="pagination-button" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+            Sonraki &raquo;
+        </button>
+    </div>
+  </div>
+
+  <ng-template #noAppointments>
+    <div class="info-message">Sisteminize kayıtlı hiçbir randevu bulunmuyor.</div>
+  </ng-template>
+</div>

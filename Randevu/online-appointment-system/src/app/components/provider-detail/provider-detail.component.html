@@ -1,0 +1,155 @@
+<div *ngIf="provider" class="container-fluid">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Randevu Al</h2>
+      <h5 class="text-primary">{{ provider.specialty }}: {{ provider.username }}</h5>
+      <hr>
+    </div>
+  </div>
+
+  <div *ngIf="!currentUser || currentUser.role !== 'customer'" class="alert alert-warning">
+    Randevu alabilmek için müşteri olarak <a routerLink="/login">giriş yapmalısınız</a>.
+  </div>
+
+  <div *ngIf="notification" class="alert alert-success mt-3">{{ notification }}</div>
+
+  <div class="row row-equal-height">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h6 class="mb-0">Tarih Seçin</h6>
+        </div>
+        <div class="card-body">
+          <div class="calendar-header d-flex justify-content-between align-items-center mb-3">
+            <button class="btn btn-outline-primary btn-sm" (click)="previousMonth()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+</svg>
+              <i class="fas fa-chevron-left"></i> 
+            </button>
+            <h6 class="mb-0">{{ getMonthYear() }}</h6>
+            <button class="btn btn-outline-primary btn-sm" (click)="nextMonth()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+</svg>
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          
+          <div class="calendar-grid">
+            <div class="row text-center mb-2">
+              <div class="col calendar-day-header">Pzt</div>
+              <div class="col calendar-day-header">Sal</div>
+              <div class="col calendar-day-header">Çar</div>
+              <div class="col calendar-day-header">Per</div>
+              <div class="col calendar-day-header">Cum</div>
+              <div class="col calendar-day-header">Cmt</div>
+              <div class="col calendar-day-header">Paz</div>
+            </div>
+            
+            <div class="row" *ngFor="let week of calendarWeeks">
+              <div class="col p-1" *ngFor="let day of week">
+                <button 
+                  class="btn btn-sm w-100 calendar-day"
+                  [class.btn-light]="!day.isCurrentMonth || day.isPast"
+                  [class.btn-outline-primary]="day.isCurrentMonth && !day.isPast && !day.isSelected"
+                  [class.btn-primary]="day.isSelected"
+                  [class.text-muted]="!day.isCurrentMonth || day.isPast"
+                  [disabled]="!day.isCurrentMonth || day.isPast"
+                  (click)="selectDate(day.date)">
+                  {{ day.day }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h6 class="mb-0">Saati Seçin</h6>
+        </div>
+        <div class="card-body">
+          <div *ngIf="!selectedDate" class="text-center text-muted py-4">
+            <i class="fas fa-calendar-alt fa-3x mb-3"></i>
+            <p>Lütfen önce bir tarih seçin</p>
+          </div>
+          
+          <div *ngIf="selectedDate" class="d-flex flex-column h-100">
+            
+            <div class="flex-grow-1">
+              <h6 class="mb-3">{{ formatSelectedDate() }} - Uygun Saatler</h6>
+              
+              <div class="mb-3">
+                <small class="text-muted">Sabah</small>
+                <div class="row">
+                  <div class="col-6 col-sm-4 col-md-6 col-lg-4 mb-2" *ngFor="let slot of getMorningSlots()">
+                    <button 
+                      class="btn btn-sm w-100"
+                      [class.btn-outline-success]="!isSlotTaken(slot) && !isSlotSelected(slot)"
+                      [class.btn-success]="isSlotSelected(slot)"
+                      [class.btn-secondary]="isSlotTaken(slot)"
+                      [disabled]="isSlotTaken(slot) || (!currentUser || currentUser.role !== 'customer')"
+                      (click)="selectTimeSlot(slot)">
+                      {{ slot }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <small class="text-muted">Öğleden Sonra</small>
+                <div class="row">
+                  <div class="col-6 col-sm-4 col-md-6 col-lg-4 mb-2" *ngFor="let slot of getAfternoonSlots()">
+                    <button 
+                      class="btn btn-sm w-100"
+                      [class.btn-outline-success]="!isSlotTaken(slot) && !isSlotSelected(slot)"
+                      [class.btn-success]="isSlotSelected(slot)"
+                      [class.btn-secondary]="isSlotTaken(slot)"
+                      [disabled]="isSlotTaken(slot) || (!currentUser || currentUser.role !== 'customer')"
+                      (click)="selectTimeSlot(slot)">
+                      {{ slot }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <small class="text-muted">Akşam</small>
+                <div class="row">
+                  <div class="col-6 col-sm-4 col-md-6 col-lg-4 mb-2" *ngFor="let slot of getEveningSlots()">
+                    <button 
+                      class="btn btn-sm w-100"
+                      [class.btn-outline-success]="!isSlotTaken(slot) && !isSlotSelected(slot)"
+                      [class.btn-success]="isSlotSelected(slot)"
+                      [class.btn-secondary]="isSlotTaken(slot)"
+                      [disabled]="isSlotTaken(slot) || (!currentUser || currentUser.role !== 'customer')"
+                      (click)="selectTimeSlot(slot)">
+                      {{ slot }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedTimeSlot" class="card bg-light mt-auto">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong>Seçilen Randevu:</strong> {{ formatSelectedDate() }} - {{ selectedTimeSlot }}
+                  </div>
+                  <button 
+                    class="btn btn-success"
+                    [disabled]="!currentUser || currentUser.role !== 'customer'"
+                    (click)="bookAppointment()">
+                    <i class="fas fa-calendar-check"></i> Randevu Al
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
